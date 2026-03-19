@@ -1,65 +1,75 @@
-import Image from "next/image";
+'use client'
+
+import Link from 'next/link'
+import Navbar from './components/Navbar'
+import ParticlesBackground from './components/ParticlesBackground'
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="relative min-h-screen text-white overflow-x-hidden selection:bg-blue-500 selection:text-black">
+      <ParticlesBackground />
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-20">
+        <div className="mb-6 sm:mb-10 px-4 py-1.5 rounded-full border border-blue-500/20 bg-blue-500/5 text-blue-400 text-[9px] sm:text-[10px] font-bold tracking-[0.3em] uppercase animate-pulse">
+          Available for Bookings 2026
+        </div>
+        
+        <h1 className="relative group text-[22vw] md:text-[13rem] font-[1000] tracking-tighter leading-[0.7] text-center select-none">
+          R<span className="text-blue-500">.</span>EDITS
+          <div className="absolute -inset-2 bg-blue-500/10 blur-[80px] md:blur-[120px] rounded-full -z-10"></div>
+        </h1>
+
+        <div className="mt-12 md:mt-16 flex flex-col items-center gap-6">
+          <p className="text-zinc-500 text-[9px] md:text-xs tracking-[0.5em] md:tracking-[0.8em] uppercase font-bold text-center leading-loose">
+            Specialized Video Editor <br /> & Motion Designer
           </p>
+          <div className="h-16 md:h-20 w-[1px] bg-gradient-to-b from-blue-500 to-transparent"></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Stats Section - Grid scales from 1 column to 3 */}
+      <section className="relative pb-32 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          
+          <div className="group p-6 md:p-8 bg-zinc-900/30 border border-white/5 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] hover:border-blue-500/40 transition-all">
+            <p className="text-blue-500 font-mono text-[9px] tracking-[0.4em] uppercase mb-4">Professionalism</p>
+            <h3 className="text-3xl md:text-4xl font-black italic tracking-tighter mb-2 group-hover:text-blue-400">4+ YEARS</h3>
+            <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
+              Extensive experience in high-end motion design and cinematic storytelling.
+            </p>
+          </div>
+
+          <div className="group p-6 md:p-8 bg-blue-600/5 border border-blue-500/20 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] hover:bg-blue-600/10 transition-all relative overflow-hidden">
+            <p className="text-blue-400 font-mono text-[9px] tracking-[0.4em] uppercase mb-4">Standard</p>
+            <h3 className="text-3xl md:text-4xl font-black italic tracking-tighter mb-2 uppercase">Top Quality</h3>
+            <p className="text-zinc-400 text-xs md:text-sm leading-relaxed">
+              Industry-grade color grading and seamless 4K delivery for every project.
+            </p>
+          </div>
+
+          <div className="group p-6 md:p-8 bg-zinc-900/30 border border-white/5 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem] hover:border-blue-500/40 transition-all">
+            <p className="text-blue-500 font-mono text-[9px] tracking-[0.4em] uppercase mb-4">Workflow</p>
+            <h3 className="text-3xl md:text-4xl font-black italic tracking-tighter mb-2 group-hover:text-blue-400">FAST TURN</h3>
+            <p className="text-zinc-500 text-xs md:text-sm leading-relaxed">
+              Optimized editing workflow providing high-retention content with rapid delivery.
+            </p>
+          </div>
+
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="py-20 border-t border-white/5 text-center px-6">
+        <div className="text-blue-500 font-black text-3xl md:text-4xl mb-8 tracking-tighter italic">r.edits</div>
+        <p className="text-zinc-600 text-[9px] tracking-[0.4em] md:tracking-[0.6em] uppercase leading-loose">
+          r.edits Studio • 2026<br />
+          Built by Rashmika<br />
+          <Link href="/rights" className="text-blue-500/40 hover:text-blue-500 transition-colors mt-4 block">
+            Usage Rights Reserved
+          </Link>
+        </p>
+      </footer>
+    </main>
   );
 }
